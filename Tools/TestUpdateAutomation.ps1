@@ -83,6 +83,9 @@ try {
         $script:UpdateBar.Style -ne 'Continuous' -or $script:UpdateBar.Value -ne 100) {
         throw 'A verified update must offer active finish actions and launch once only after Yes.'
     }
+    # The production launch handoff hides the installer; re-show it only in this isolated test
+    # so the existing finish-button click assertions remain meaningful.
+    $script:UpdateWindow.Show()
     $script:UpdateYes.PerformClick()
     if ($script:UpdateDecision -ne 'Yes') { throw 'Yes button did not record the launch choice.' }
     $script:UpdateNo.PerformClick()
