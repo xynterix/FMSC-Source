@@ -482,7 +482,7 @@ public sealed partial class StudentPlacementPage : V2Page, IBusyPage
         foreach(DataColumn column in summary.Columns)
             grid.Columns.Add(new DataGridViewTextBoxColumn{Name=column.ColumnName,HeaderText=column.ColumnName,DataPropertyName=column.ColumnName,ReadOnly=true,SortMode=DataGridViewColumnSortMode.NotSortable});
         grid.DataSource=summary;
-        for(int index=grid.Columns.Count-1;index>=0;index--)grid.Columns[index].DisplayIndex=index;
+        for(int index=0;index<summary.Columns.Count;index++)grid.Columns[summary.Columns[index].ColumnName].DisplayIndex=index;
         var root=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=3,ColumnCount=1,Padding=new Padding(12)};
         root.RowStyles.Add(new RowStyle(SizeType.Absolute,85));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,AppMetrics.ButtonRowHeight));
         root.Controls.Add(new Label{Dock=DockStyle.Fill,Text=$"{selected.Length:N0} students · {effective.Value:dd-MMM-yyyy} · {targetYear.Text}\n{planReason}\n"+(Annual?"New placements await return admission before billing. "+(carry.Checked?"Carry monthly concessions.":"Reset concessions for return review."):fees.Text+". Paid reductions remain as student advance.")+" All selected students succeed together; a failure rolls back the entire plan."},0,0);
