@@ -477,7 +477,7 @@ public sealed partial class StudentPlacementPage : V2Page, IBusyPage
         }));
         }
         foreach(var row in selected){var dest=placements.AsEnumerable().Single(p=>Convert.ToInt32(p["ClassSectionId"])==Convert.ToInt32(row["Destination"]));var effect=reviewed.GetProperty("Effects").EnumerateArray().Single(e=>e.GetProperty("AdmissionId").GetInt32()==Convert.ToInt32(row["AdmissionId"]));summary.Rows.Add(row["AdmissionNumber"],row["StudentName"],row["Current"],row["Decision"],dest["Display"],FeeText(effect,"FeesBefore"),FeeText(effect,"FeesAfter"),effect.GetProperty("BillDifference").GetDecimal().ToString("N0"));}
-        var grid=HumanUi.Grid(false);grid.Dock=DockStyle.Fill;grid.DataSource=summary;
+        var grid=HumanUi.Grid(false);grid.Dock=DockStyle.Fill;grid.AutoGenerateColumns=true;grid.DataSource=summary;
         // Keep the review dialog in its intended reading order even if grid styling or saved column state changes.
         for(int index=0;index<summary.Columns.Count;index++)grid.Columns[summary.Columns[index].ColumnName].DisplayIndex=index;
         var root=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=3,ColumnCount=1,Padding=new Padding(12)};
