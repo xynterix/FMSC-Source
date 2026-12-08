@@ -18,6 +18,7 @@ $desktop | Add-Member ScriptMethod ShellExecute {
     param($Application,$Arguments,$Directory,$Verb,$Display)
     if ($Application -ne 'C:\fixture\FMSC_SMS.exe' -or $Arguments -ne '' -or
         $Directory -ne 'C:\fixture' -or $Verb -ne 'open' -or $Display -ne 1) { throw 'Invalid shell restart request.' }
+    if ($script:UpdateWindow.Visible) { throw 'Installer window must be hidden before handing off the updated application launch.' }
     $script:launches++
 }
 function Get-FmscDesktopShell { return $desktop }
