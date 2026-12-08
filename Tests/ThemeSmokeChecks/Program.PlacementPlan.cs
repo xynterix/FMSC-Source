@@ -98,7 +98,7 @@ internal static partial class Program
                                 var reviewGrid=Descendants(dialog).OfType<DataGridView>().Single();
                                 var reviewRows=(DataTable)reviewGrid.DataSource!;
                                 var reviewColumns=reviewGrid.Columns.Cast<DataGridViewColumn>().Where(column=>column.Visible).OrderBy(column=>column.DisplayIndex).Select(column=>column.HeaderText).ToArray();
-                                Check(reviewColumns.SequenceEqual(new[]{"Admission Number","Student","From","Decision","To","Fees Before","Fees After","Bill Difference"}),"Review Placement Plan displays Admission Number before Student.");
+                                Check(reviewColumns.SequenceEqual(new[]{"Admission Number","Student","From","Decision","To","Fees Before","Fees After","Bill Difference"}),$"Review Placement Plan column order is correct; actual: [{string.Join(" | ",reviewColumns)}]; display indices: [{string.Join(" | ",reviewGrid.Columns.Cast<DataGridViewColumn>().Select(column=>$"{column.Name}={column.DisplayIndex}"))}].");
                                 Check(Convert.ToString(reviewRows.Rows[0]["Admission Number"])=="1001" && Convert.ToString(reviewRows.Rows[0]["Student"])=="Fictional Student A","Review Placement Plan binds the correct admission number to its student.");
                                 reviewChecked=true;
                             }
