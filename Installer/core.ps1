@@ -393,7 +393,11 @@ function Start-FmscAfterInstallation {
         $script:UpdateNo.Enabled = $true
         [Windows.Forms.Application]::DoEvents()
         if (-not (Wait-FmscSetupChoice)) { return }
-        try { Start-UpdatedFmsc -Application $Application }
+        try {
+            # Keep the elevated setup window from covering the application after handoff.
+            $script:UpdateWindow.Hide()
+            Start-UpdatedFmsc -Application $Application
+        }
         catch {
             Write-Log "Installation completed; automatic launch failed: $($_.Exception.Message)"
             [Windows.Forms.MessageBox]::Show($script:UpdateWindow,
